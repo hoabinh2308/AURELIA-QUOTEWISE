@@ -1,3 +1,7 @@
+Đường link website: https://aiesandy2.vercel.app/
+Hiện tại để thuận tiện cho việc test và trải nghiệm website, nhóm đã tạm tắt tính năng xác thực email và đăng nhập bằng google. 
+
+
 # QuoteWise: hướng dẫn kết nối từ A đến Z
 
 ## 1. Supabase
