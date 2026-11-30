@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --qw-brand-600: #0B47CF;
+  --qw-brand-500: #2A68DE;
+  --qw-brand-400: #3D7DE7;
+  --qw-brand-300: #6BA3F5;
+  --qw-brand-100: #D6E7FA;
+  --qw-brand-50: #ECF3FE;
+  --qw-ink: #0B1321;
+  --qw-text-secondary: #475569;
+  --qw-text-muted: #64748B;
+  --qw-canvas: #F5F8FE;
+  --qw-card: #FFFFFF;
+  --qw-border: #DCE6F5;
+  --qw-warn-bg: #FFF4DB;
+  --qw-warn-text: #8A5A00;
+  --qw-warn-accent: #F5A623;
+  --qw-danger-bg: #FDECEE;
+  --qw-danger-text: #A4202E;
+  --qw-ok-bg: #E6F6EC;
+  --qw-ok-text: #126B33;
+  --qw-gold-accent: #C9A96E;
+  --qw-gold-deep: #856224;
+  --qw-gold-soft: #FBF7EE;
+  --qw-gold-border: #E8D9B8;
+  --qw-shadow-soft: 0 1px 2px rgba(11, 19, 33, 0.04), 0 12px 32px -16px rgba(11, 71, 207, 0.28);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: var(--qw-ink);
+    background-color: var(--qw-canvas);
+  }
+
+  body {
+    @apply bg-[#F5F8FE] text-[#0B1321] antialiased selection:bg-[#D6E7FA] selection:text-[#0B1321];
+    caret-color: var(--qw-brand-600);
+  }
+
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0B47CF] focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+  }
+}
+
+@layer components {
+  .input {
+    @apply h-[44px] w-full rounded-[12px] border border-[#DCE6F5] bg-white px-3.5 text-sm text-[#0B1321] transition-colors duration-150 placeholder:text-[#64748B] focus:border-[#0B47CF] focus:outline-none focus:ring-2 focus:ring-[#0B47CF]/20 disabled:cursor-not-allowed disabled:bg-[#F5F8FE] disabled:text-[#475569];
+  }
+
+  textarea.input {
+    @apply h-auto py-2.5;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] px-4 py-2.5 text-sm font-semibold transition-all duration-200 disabled:pointer-events-none disabled:opacity-70;
+  }
+
+  .btn-primary {
+    @apply btn bg-[#0B47CF] text-white shadow-soft hover:-translate-y-0.5 hover:bg-[#2A68DE];
+  }
+
+  .btn-ghost {
+    @apply btn border border-[#DCE6F5] bg-white text-[#0B1321] hover:-translate-y-0.5 hover:border-[#6BA3F5] hover:bg-[#ECF3FE]/60 hover:text-[#0B47CF];
+  }
+
+  .label {
+    @apply mb-1.5 block text-xs font-semibold tracking-tight text-[#475569];
+  }
+
+  .card {
+    @apply rounded-[20px] border border-[#DCE6F5] bg-white shadow-soft;
+  }
+
+  .card-interactive {
+    @apply card transition-all duration-200 hover:-translate-y-1 hover:border-[#6BA3F5] hover:shadow-soft-lift;
+  }
+
+  .frame-rounded {
+    @apply overflow-hidden rounded-[28px] border border-[#DCE6F5] bg-[#ECF3FE] shadow-soft;
+  }
+
+  .num {
+    @apply tabular-nums font-bold tracking-tight;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold;
+  }
+
+  .badge-ok {
+    @apply badge bg-[#E6F6EC] text-[#126B33];
+  }
+
+  .badge-warn {
+    @apply badge bg-[#FFF4DB] text-[#8A5A00];
+  }
+
+  .badge-danger {
+    @apply badge bg-[#FDECEE] text-[#A4202E];
+  }
+
+  .badge-brand {
+    @apply badge bg-[#ECF3FE] text-[#0B47CF];
+  }
+
+  .badge-gold {
+    @apply badge border border-[#E8D9B8] bg-[#FBF7EE] text-[#856224];
+  }
+
+  .qw-dash-card {
+    @apply rounded-[18px] border border-[#DCE6F5] bg-white;
+    box-shadow: 0 1px 2px rgba(11, 19, 33, 0.04), 0 10px 26px -16px rgba(11, 71, 207, 0.18);
+    transition: border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+      box-shadow 180ms cubic-bezier(0.2, 0, 0, 1),
+      transform 180ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  .qw-dash-card-interactive {
+    @apply qw-dash-card hover:-translate-y-0.5 hover:border-[#6BA3F5];
+  }
+
+  .qw-dash-card-interactive:hover {
+    box-shadow: 0 4px 10px rgba(11, 19, 33, 0.06), 0 16px 32px -16px rgba(11, 71, 207, 0.26);
+  }
+
+  .qw-dash-bar-grow {
+    transform-origin: bottom;
+    animation: qwDashBarGrow 320ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+
+  .qw-dash-donut-draw {
+    animation: qwDashDonutFade 320ms cubic-bezier(0.2, 0, 0, 1) both;
+  }
+}
+
+@keyframes qwDashBarGrow {
+  from {
+    transform: scaleY(0.08);
+    opacity: 0.45;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes qwDashDonutFade {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn:hover,
+  .card-interactive:hover,
+  .qw-dash-card-interactive:hover {
+    transform: none;
+  }
+
+  .qw-dash-bar-grow,
+  .qw-dash-donut-draw {
+    animation: none;
+  }
+}
